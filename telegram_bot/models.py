@@ -8,14 +8,14 @@ class TelegramProfile(models.Model):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='telegram_profile',
-        verbose_name='Пользователь',
+        related_name="telegram_profile",
+        verbose_name="Пользователь",
     )
     chat_id = models.CharField(
         max_length=100,
         unique=True,
-        verbose_name='ID Telegram-чата',
+        verbose_name="ID Telegram-чата",
     )
 
     def __str__(self):
-        return f'Telegram для {self.user}'
+        return f"Telegram для {self.user}"

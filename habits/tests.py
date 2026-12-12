@@ -12,52 +12,47 @@ class HabitModelTest(TestCase):
 
     def setUp(self):
         self.user = CustomUser.objects.create_user(
-            username='test_user',
-            password='test12345'
+            username="test_user", password="test12345"
         )
 
         self.habit = Habit.objects.create(
             user=self.user,
-            place='Дом',
-            time='07:00',
-            action='Сделать зарядку',
+            place="Дом",
+            time="07:00",
+            action="Сделать зарядку",
             pleasant_habit=False,
-            reward='Посмотреть фильм',
+            reward="Посмотреть фильм",
             periodicity=1,
             time_spent=60,
-            public_habits=False
+            public_habits=False,
         )
 
     def test_habit_creation(self):
-        self.assertEqual(self.habit.action, 'Сделать зарядку')
+        self.assertEqual(self.habit.action, "Сделать зарядку")
 
     def test_habit_user(self):
         self.assertEqual(self.habit.user, self.user)
 
     def test_habit_str(self):
-        self.assertEqual(
-            str(self.habit),
-            f'Сделать зарядку — {self.user}'
-        )
+        self.assertEqual(str(self.habit), f"Сделать зарядку — {self.user}")
 
 
 class HabitSerializerTest(TestCase):
 
     def setUp(self):
         self.user = CustomUser.objects.create_user(
-            username='serializer_user',
-            password='test12345'
+            username="serializer_user", password="test12345"
         )
 
         self.data = {
-            'place': 'Дом',
-            'time': '07:00:00',
-            'action': 'Сделать зарядку',
-            'pleasant_habit': False,
-            'reward': 'Посмотреть фильм',
-            'periodicity': 1,
-            'time_spent': 60,
-            'public_habits': False
+            "place": "Дом",
+            "time": "07:00:00",
+            "action": "Сделать зарядку",
+            "pleasant_habit": False,
+            "reward": "Посмотреть фильм",
+            "periodicity": 1,
+            "time_spent": 60,
+            "public_habits": False,
         }
 
     def test_valid_data(self):
@@ -65,13 +60,13 @@ class HabitSerializerTest(TestCase):
         self.assertTrue(serializer.is_valid())
 
     def test_invalid_time_spent(self):
-        self.data['time_spent'] = 180
+        self.data["time_spent"] = 180
 
         serializer = HabitSerializer(data=self.data)
         self.assertFalse(serializer.is_valid())
 
     def test_invalid_periodicity(self):
-        self.data['periodicity'] = 10
+        self.data["periodicity"] = 10
 
         serializer = HabitSerializer(data=self.data)
         self.assertFalse(serializer.is_valid())
@@ -81,23 +76,22 @@ class HabitViewTest(APITestCase):
 
     def setUp(self):
         self.user = CustomUser.objects.create_user(
-            username='api_user',
-            password='test12345'
+            username="api_user", password="test12345"
         )
         self.client.force_authenticate(user=self.user)
 
     def test_create_habit(self):
-        url = reverse('habit-list')
+        url = reverse("habit-list")
 
         data = {
-            'place': 'Дом',
-            'time': '07:00:00',
-            'action': 'Прочитать книгу',
-            'pleasant_habit': False,
-            'reward': 'Посмотреть фильм',
-            'periodicity': 1,
-            'time_spent': 60,
-            'public_habits': False
+            "place": "Дом",
+            "time": "07:00:00",
+            "action": "Прочитать книгу",
+            "pleasant_habit": False,
+            "reward": "Посмотреть фильм",
+            "periodicity": 1,
+            "time_spent": 60,
+            "public_habits": False,
         }
 
         response = self.client.post(url, data)
@@ -105,7 +99,7 @@ class HabitViewTest(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
     def test_get_habits(self):
-        url = reverse('habit-list')
+        url = reverse("habit-list")
 
         response = self.client.get(url)
 

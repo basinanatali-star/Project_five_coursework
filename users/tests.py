@@ -10,23 +10,22 @@ class UserModelTest(TestCase):
 
     def test_create_user(self):
         user = CustomUser.objects.create_user(
-            username='test_user',
-            password='test12345'
+            username="test_user", password="test12345"
         )
 
-        self.assertEqual(user.username, 'test_user')
-        self.assertTrue(user.check_password('test12345'))
+        self.assertEqual(user.username, "test_user")
+        self.assertTrue(user.check_password("test12345"))
 
 
 class UserRegisterTest(APITestCase):
 
     def test_register_user(self):
-        url = reverse('register')
+        url = reverse("register")
 
         data = {
-            'username': 'new_user',
-            'password': 'test12345',
-            'email': 'test@example.com'
+            "username": "new_user",
+            "password": "test12345",
+            "email": "test@example.com",
         }
 
         response = self.client.post(url, data)

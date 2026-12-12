@@ -18,13 +18,13 @@ def send_habit_reminder(habit_id):
     try:
         profile = TelegramProfile.objects.get(user=habit.user)
     except TelegramProfile.DoesNotExist:
-        return 'Telegram не подключён'
+        return "Telegram не подключён"
 
     message = (
-        f'Напоминание о привычке!\n'
-        f'Место: {habit.place}\n'
-        f'Время: {habit.time}\n'
-        f'Действие: {habit.action}'
+        f"Напоминание о привычке!\n"
+        f"Место: {habit.place}\n"
+        f"Время: {habit.time}\n"
+        f"Действие: {habit.action}"
     )
 
     async def send_message():
@@ -37,9 +37,9 @@ def send_habit_reminder(habit_id):
     asyncio.run(send_message())
 
     habit.last_reminder_date = timezone.localdate()
-    habit.save(update_fields=['last_reminder_date'])
+    habit.save(update_fields=["last_reminder_date"])
 
-    return 'Напоминание отправлено'
+    return "Напоминание отправлено"
 
 
 @shared_task

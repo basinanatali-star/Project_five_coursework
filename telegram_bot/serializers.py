@@ -8,5 +8,5 @@ class TelegramProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = TelegramProfile
-        fields = ('id', 'chat_id')
-        read_only_fields = ('id',)
+        fields = ("id", "chat_id")
+        read_only_fields = ("id",)
