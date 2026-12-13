@@ -6,7 +6,7 @@ on:
       - termwork
   pull_request:
     branches:
-      - termwork
+      - develop
 
 jobs:
   tests:
