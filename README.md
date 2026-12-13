@@ -21,40 +21,105 @@
 - Django
 - Django REST Framework
 - PostgreSQL
-- Simple JWT
-- Celery
 - Redis
+- Celery
+- Nginx
+- Docker
+- Docker Compose
+- GitHub Actions
+- Simple JWT
 - Telegram Bot API
 - drf-spectacular
 
-## Установка и запуск
+## Локальная установка и запуск
 
-1. Клонировать репозиторий.
-2. Установить зависимости с помощью Poetry:
+1. Клонировать репозиторий:
 
-   `poetry install`
+   ```bash
+   git clone https://github.com/basinanatali-star/Project_five_coursework.git
+   ```
+
+2. Перейти в папку проекта:
+
+   ```bash
+   cd Project_five_coursework
+   ```
 
 3. Создать файл `.env` на основе `.env.template` и заполнить необходимые переменные.
-4. Выполнить миграции:
 
-   `python manage.py migrate`
+4. Запустить все контейнеры одной командой:
 
-5. Запустить сервер:
+   ```bash
+   docker compose up -d --build
+   ```
 
-   `python manage.py runserver`
+5. Проверить работу контейнеров:
 
-## Запуск Celery
+   ```bash
+   docker compose ps
+   ```
 
-Запустить Celery Worker:
+Для остановки контейнеров:
 
-`celery -A config worker -l info -P solo`
+```bash
+docker compose down
+```
 
-Запустить Celery Beat:
+## Docker Compose
 
-`celery -A config beat -l info`
+Для запуска проекта используются следующие сервисы:
+
+- **web** — Django и Gunicorn.
+- **db** — база данных PostgreSQL.
+- **redis** — брокер сообщений и хранилище результатов Celery.
+- **celery** — выполнение фоновых задач.
+- **celery-beat** — запуск задач по расписанию.
+- **nginx** — веб-сервер и проксирование запросов к Django.
+- **telegram_bot** — Telegram-бот для напоминаний.
 
 ## Документация API
+
+После запуска проекта документация доступна по адресам:
 
 - Swagger: `/api/docs/`
 - ReDoc: `/api/redoc/`
 - Схема API: `/api/schema/`
+
+При локальном запуске адрес документации:
+
+`http://localhost/api/docs/`
+
+## CI/CD и GitHub Actions
+
+В проекте настроен GitHub Actions для автоматической проверки и деплоя.
+
+Workflow выполняет следующие действия:
+
+1. Запускает тесты проекта.
+2. Проверяет код с помощью Flake8 и Black.
+3. Проверяет сборку Docker-образа.
+4. После успешного выполнения проверок запускает деплой на удалённый сервер.
+
+Автоматический деплой выполняется при отправке изменений в ветку `termwork`.
+
+## Деплой на удалённый сервер
+
+Для деплоя используется виртуальная машина Yandex Cloud с установленными Docker и Docker Compose.
+
+Для подключения GitHub Actions к серверу настроены секреты репозитория:
+
+- `SERVER_HOST` — IP-адрес сервера.
+- `SERVER_USER` — имя пользователя сервера.
+- `SERVER_SSH_KEY` — приватный SSH-ключ для подключения.
+
+После успешного выполнения проверок GitHub Actions подключается к серверу по SSH, получает последние изменения из ветки `termwork` и пересобирает и запускает контейнеры.
+
+Для просмотра состояния контейнеров на сервере используется команда:
+
+```bash
+docker compose ps
+```
+
+Приложение доступно по адресу:
+
+`http://<IP-адрес-сервера>/api/docs/`
