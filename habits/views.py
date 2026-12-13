@@ -21,7 +21,7 @@ class HabitViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
 
-    @action(detail=False, methods=['get'], url_path='public')
+    @action(detail=False, methods=["get"], url_path="public")
     def public_habits(self, request):
         """Список публичных привычек."""
         habits = Habit.objects.filter(public_habits=True)

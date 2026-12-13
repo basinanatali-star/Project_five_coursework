@@ -7,4 +7,5 @@ from users.models import CustomUser
 @admin.register(CustomUser)
 class CustomUserAdmin(UserAdmin):
     """Отображение пользователей в админ-панели."""
+
     pass
